@@ -39,4 +39,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0")
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
 }
