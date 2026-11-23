@@ -1,12 +1,14 @@
 package com.example.mapy;
 
 import android.Manifest;
+import android.content.Context;
 import android.content.pm.PackageManager;
 import android.location.Criteria;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -22,6 +24,12 @@ import androidx.core.location.LocationListenerCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import org.osmdroid.config.Configuration;
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.MapController;
+import org.osmdroid.views.MapView;
+
 public class MainActivity extends AppCompatActivity implements LocationListener {
     private final String[] permissions = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.INTERNET};
 
@@ -33,6 +41,8 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     private LocationManager locationManager;
     private double latitudeD;
     private double longitudeD;
+    private MapView map;
+    private MapController mapController;
 
     private final ActivityResultLauncher<String[]> requestMultiplePermissionsLauncher = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
         if (Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_FINE_LOCATION)) || Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_COARSE_LOCATION))) {
@@ -45,6 +55,9 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        Context context = getApplicationContext();
+        Configuration.getInstance().load(context, PreferenceManager.getDefaultSharedPreferences(context));
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -59,6 +72,15 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
 
         criteria = new Criteria();
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+
+        map = findViewById(R.id.osm);
+
+        map.setTileSource(TileSourceFactory.MAPNIK);
+        map.setBuiltInZoomControls(true);
+        map.setMultiTouchControls(true);
+        mapController = (MapController) map.getController();
+        mapController.setZoom(12);
+
         startLocationUpdates();
     }
 
@@ -89,6 +111,10 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         latitude.setText("Latitude: " + latitudeD);
         longitude.setText("Longitude: " + longitudeD);
         archivaldata.setText(archivaldata.getText() + " " + latitudeD + "   :   " + longitudeD + "\n");
+
+        GeoPoint geoPoint = new GeoPoint(location.getLatitude(), location.getLongitude());
+        mapController.setCenter(geoPoint);
+        mapController.animateTo(geoPoint);
     }
 
     @Override
