@@ -26,6 +26,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import org.osmdroid.config.Configuration;
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.tileprovider.tilesource.XYTileSource;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapController;
 import org.osmdroid.views.MapView;
@@ -75,11 +76,21 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
 
         map = findViewById(R.id.osm);
 
-        map.setTileSource(TileSourceFactory.MAPNIK);
+        XYTileSource cyclOSM = new XYTileSource(
+                "CyclOSM",
+                0, 20, 256, ".png",
+                new String[]{
+                        "https://a.tile-cyclosm.openstreetmap.fr/cyclosm/",
+                        "https://b.tile-cyclosm.openstreetmap.fr/cyclosm/",
+                        "https://c.tile-cyclosm.openstreetmap.fr/cyclosm/"
+                },
+                "© OpenStreetMap contributors, CyclOSM"
+        );
+        map.setTileSource(cyclOSM);
         map.setBuiltInZoomControls(true);
         map.setMultiTouchControls(true);
         mapController = (MapController) map.getController();
-        mapController.setZoom(12);
+        mapController.setZoom(16);
 
         startLocationUpdates();
     }
