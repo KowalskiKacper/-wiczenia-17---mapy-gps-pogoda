@@ -4,12 +4,15 @@ import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.location.Criteria;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
@@ -26,6 +29,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.location.LocationListenerCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import org.osmdroid.config.Configuration;
 import org.osmdroid.events.MapListener;
@@ -51,6 +55,9 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     private double longitudeD;
     private MapView map;
     private MapController mapController;
+    SwipeRefreshLayout swipeRefreshLayout;
+    private TextView text_network;
+    private TextView text_gps;
 
     private final ActivityResultLauncher<String[]> requestMultiplePermissionsLauncher = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
         if (Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_FINE_LOCATION)) || Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_COARSE_LOCATION))) {
@@ -114,6 +121,17 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         });
 
         startLocationUpdates();
+
+        swipeRefreshLayout = findViewById(R.id.refreshLayout);
+        text_network = findViewById(R.id.text_network);
+        text_gps = findViewById(R.id.text_gps);
+
+        swipeRefreshLayout.setOnRefreshListener(() -> {
+            swipeRefreshLayout.setRefreshing(false);
+            checkConnections();
+        });
+        swipeRefreshLayout.setColorSchemeColors(Color.YELLOW);
+        checkConnections();
     }
 
     private void startLocationUpdates() {
@@ -165,6 +183,33 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         map.getOverlays().add(marker);
         map.invalidate();
         marker.setTitle("My position");
+    }
+
+    private void checkConnections() {
+        boolean gps = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        boolean connection = isNetworkAvailable();
+
+        if (gps) {
+            text_gps.setText("GPS ON");
+            text_gps.setTextColor(Color.GREEN);
+        } else {
+            text_gps.setText("GPS OFF");
+            text_gps.setTextColor(Color.RED);
+        }
+
+        if (connection) {
+            text_network.setText("internet connect");
+            text_network.setTextColor(Color.GREEN);
+        } else {
+            text_network.setText("no internet");
+            text_network.setTextColor(Color.RED);
+        }
+    }
+
+    private boolean isNetworkAvailable() {
+        ConnectivityManager manager = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        NetworkCapabilities network = manager.getNetworkCapabilities(manager.getActiveNetwork());
+        return network != null && network.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
 
     @Override
