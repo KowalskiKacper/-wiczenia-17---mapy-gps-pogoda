@@ -161,6 +161,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         drawable = new BitmapDrawable(getResources(), bitmap);
         marker.setIcon(drawable);
 
+        map.getOverlays().clear();
         map.getOverlays().add(marker);
         map.invalidate();
         marker.setTitle("My position");

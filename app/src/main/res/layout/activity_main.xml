@@ -36,10 +36,27 @@
                 android:layout_height="@dimen/hightextview"
                 android:text="Latitude: " />
 
-            <org.osmdroid.views.MapView
-                android:id="@+id/osm"
+
+            <RelativeLayout
+                android:id="@+id/map_layout"
                 android:layout_width="match_parent"
-                android:layout_height="400dp" />
+                android:layout_height="400dp">
+
+                <org.osmdroid.views.MapView
+                    android:id="@+id/osm"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentBottom="true"
+                    android:background="#DDFFFFFF"
+                    android:text="© OpenStreetMap contributors, CyclOSM"
+                    android:textColor="#222222"
+                    android:textSize="10sp" />
+            </RelativeLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
