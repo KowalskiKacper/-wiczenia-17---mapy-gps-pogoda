@@ -238,6 +238,12 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             intent.putExtra("sms_body", longitudeD + " " + latitudeD);
             startActivity(intent);
             return true;
+        } else if (item.getItemId() == R.id.action_share) {
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            intent.putExtra(Intent.EXTRA_TEXT, longitudeD + " " + latitudeD);
+            startActivity(Intent.createChooser(intent, "Udostępnij wyniki"));
+            return true;
         }
 
         return super.onOptionsItemSelected(item);

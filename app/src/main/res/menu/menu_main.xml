@@ -3,4 +3,7 @@
     <item
         android:id="@+id/action_sms"
         android:title="Wyślij sms\'a z koordynatami" />
+    <item
+        android:id="@+id/action_share"
+        android:title="Udostępnij wyniki" />
 </menu>
