@@ -2,8 +2,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/action_sms"
+        android:icon="@drawable/sms_24px"
         android:title="Wyślij sms\'a z koordynatami" />
+
     <item
         android:id="@+id/action_share"
+        android:icon="@drawable/document_share_24px"
         android:title="Udostępnij wyniki" />
 </menu>
