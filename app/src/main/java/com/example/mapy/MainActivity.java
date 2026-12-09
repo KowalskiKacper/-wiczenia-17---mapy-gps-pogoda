@@ -248,6 +248,12 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             intent.putExtra(Intent.EXTRA_TEXT, longitudeD + " " + latitudeD);
             startActivity(Intent.createChooser(intent, "Udostępnij wyniki"));
             return true;
+        } else if (item.getItemId() == R.id.action_weather) {
+            Intent intent = new Intent(this, MyWeather.class);
+            intent.putExtra("latitude", latitudeD);
+            intent.putExtra("longitude", longitudeD);
+            startActivity(intent);
+            return true;
         }
 
         return super.onOptionsItemSelected(item);

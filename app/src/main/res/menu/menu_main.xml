@@ -9,4 +9,9 @@
         android:id="@+id/action_share"
         android:icon="@drawable/document_share_24px"
         android:title="Udostępnij wyniki" />
+
+    <item
+        android:id="@+id/action_weather"
+        android:icon="@drawable/compass_calibration_24px"
+        android:title="weather" />
 </menu>
