@@ -3,20 +3,20 @@
     <item
         android:id="@+id/action_sms"
         android:icon="@drawable/sms_24px"
-        android:title="Wyślij sms\'a z koordynatami" />
+        android:title="@string/menu_send_sms" />
 
     <item
         android:id="@+id/action_share"
         android:icon="@drawable/document_share_24px"
-        android:title="Udostępnij wyniki" />
+        android:title="@string/menu_share_results" />
 
     <item
         android:id="@+id/action_weather"
         android:icon="@drawable/compass_calibration_24px"
-        android:title="weather" />
+        android:title="@string/menu_weather" />
 
     <item
         android:id="@+id/action_save"
         android:icon="@drawable/save_24px"
-        android:title="Zapisz obraz mapy" />
+        android:title="@string/menu_save_map" />
 </menu>

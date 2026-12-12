@@ -39,19 +39,19 @@
                     android:id="@+id/bestprovider"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/hightextview"
-                    android:text="Best provider: " />
+                    android:text="@string/label_best_provider" />
 
                 <TextView
                     android:id="@+id/longitude"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/hightextview"
-                    android:text="Longitude: " />
+                    android:text="@string/label_longitude" />
 
                 <TextView
                     android:id="@+id/latitude"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/hightextview"
-                    android:text="Latitude: " />
+                    android:text="@string/label_latitude" />
 
 
                 <RelativeLayout
@@ -70,7 +70,7 @@
                         android:layout_alignParentStart="true"
                         android:layout_alignParentBottom="true"
                         android:background="#DDFFFFFF"
-                        android:text="© OpenStreetMap contributors, CyclOSM"
+                        android:text="@string/map_attribution"
                         android:textColor="#222222"
                         android:textSize="10sp" />
                 </RelativeLayout>

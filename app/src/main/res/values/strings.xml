@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Mapy</string>
+    <string name="label_best_provider">"Best provider: "</string>
+    <string name="label_longitude">"Longitude: "</string>
+    <string name="label_latitude">"Latitude: "</string>
+    <string name="map_attribution">© OpenStreetMap contributors, CyclOSM</string>
+    <string name="weather_heading">Pogoda</string>
+    <string name="weather_author_credit">KK\nKacper Kowalski</string>
+    <string name="menu_send_sms">Wyślij sms\'a z koordynatami</string>
+    <string name="menu_share_results">Udostępnij wyniki</string>
+    <string name="menu_weather">weather</string>
+    <string name="menu_save_map">Zapisz obraz mapy</string>
 </resources>
