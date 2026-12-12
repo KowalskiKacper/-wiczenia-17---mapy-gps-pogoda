@@ -1,10 +1,12 @@
 package com.example.mapy;
 
 import android.Manifest;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -15,11 +17,15 @@ import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.preference.PreferenceManager;
+import android.provider.MediaStore;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,6 +53,9 @@ import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapController;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
+
+import java.io.IOException;
+import java.io.OutputStream;
 
 public class MainActivity extends AppCompatActivity implements LocationListener {
     private final String[] permissions = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.INTERNET};
@@ -223,6 +232,29 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         return network != null && network.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
 
+    private void saveMapImage() {
+        View mapLayout = findViewById(R.id.map_layout);
+        Bitmap bitmap = Bitmap.createBitmap(mapLayout.getWidth(), mapLayout.getHeight(), Bitmap.Config.ARGB_8888);
+        mapLayout.draw(new Canvas(bitmap));
+
+        String name = "mapa_" + System.currentTimeMillis() + ".png";
+
+        new Thread(() -> {
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Images.Media.DISPLAY_NAME, name);
+            values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+            values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES);
+
+            Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+
+            try (OutputStream output = getContentResolver().openOutputStream(uri)) {
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, output);
+            } catch (IOException e) {
+                Log.e("AN", "Zapis mapy", e);
+            }
+        }).start();
+    }
+
     @Override
     public void onLocationChanged(@NonNull Location location) {
         updateMap(location);
@@ -253,6 +285,9 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             intent.putExtra("latitude", latitudeD);
             intent.putExtra("longitude", longitudeD);
             startActivity(intent);
+            return true;
+        } else if (item.getItemId() == R.id.action_save) {
+            saveMapImage();
             return true;
         }
 
