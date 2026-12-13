@@ -148,6 +148,8 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         swipeRefreshLayout.setOnRefreshListener(() -> {
             swipeRefreshLayout.setRefreshing(false);
             checkConnections();
+            locationManager.removeUpdates(this);
+            startLocationUpdates();
         });
 
         swipeRefreshLayout.setColorSchemeColors(Color.YELLOW);
@@ -160,7 +162,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             return;
         }
 
-        String bp = locationManager.getBestProvider(criteria, true);
+        String bp = LocationManager.GPS_PROVIDER;
         Log.i("AN", "onCreate: " + bp);
         bestprovider.setText("Best provider: " + bp);
 
@@ -178,9 +180,9 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         latitudeD = location.getLatitude();
         longitudeD = location.getLongitude();
 
-        latitude.setText("Latitude: " + latitudeD);
-        longitude.setText("Longitude: " + longitudeD);
-        archivaldata.setText(archivaldata.getText() + " " + latitudeD + "   :   " + longitudeD + "\n");
+        latitude.setText(String.format("Latitude: %.6f", latitudeD));
+        longitude.setText(String.format("Longitude: %.6f", longitudeD));
+        archivaldata.setText(String.format("%s %.6f   :   %.6f\n", archivaldata.getText(), latitudeD, longitudeD));
 
         GeoPoint geoPoint = new GeoPoint(location.getLatitude(), location.getLongitude());
         mapController.setCenter(geoPoint);
