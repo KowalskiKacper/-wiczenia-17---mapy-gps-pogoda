@@ -162,7 +162,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             return;
         }
 
-        String bp = LocationManager.GPS_PROVIDER;
+        String bp = locationManager.getBestProvider(criteria, true);
         Log.i("AN", "onCreate: " + bp);
         bestprovider.setText("Best provider: " + bp);
 
